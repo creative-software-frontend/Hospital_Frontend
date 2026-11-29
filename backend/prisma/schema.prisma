@@ -235,6 +235,7 @@ model Branch {
   employees                 Employee[]
   employeeAttendances       EmployeeAttendance[]
   employeeEvaluations       EmployeeEvaluation[]
+  payrollRecords            PayrollRecord[]
   invoices                  Invoice[]
   integrations              Integration[]
   medicines                 Medicine[]
@@ -318,6 +319,7 @@ model User {
   recordedMedications   MedicationAdministration[] @relation("MedicationAdministrationRecordedBy")
   recordedBedTransfers  BedTransfer[]              @relation("BedTransferCreatedBy")
   evaluatedEmployees    EmployeeEvaluation[]       @relation("EmployeeEvaluationEvaluator")
+  generatedPayrolls      PayrollRecord[]            @relation("PayrollRecordCreatedBy")
 
   @@index([branchId])
   @@index([email])
@@ -1671,12 +1673,50 @@ model Employee {
   department   Department?          @relation(fields: [departmentId], references: [id])
   attendances  EmployeeAttendance[]
   evaluations  EmployeeEvaluation[]
+  payrolls     PayrollRecord[]
 
   @@unique([branchId, employeeCode])
   @@index([branchId])
   @@index([deletedAt])
   @@index([departmentId])
   @@index([designationId])
+}
+
+/// One payroll/payslip row per employee per month. Generated from the
+/// employee's basic salary snapshot and the branch HR overtime rate; the
+/// computed amounts are stored so later HR setting changes never rewrite old
+/// payslips.
+model PayrollRecord {
+  id              Int       @id @default(autoincrement())
+  branchId        Int
+  employeeId      Int
+  payrollMonth    String    @db.VarChar(7)
+  basicSalary     Decimal   @db.Decimal(12, 2)
+  allowances      Decimal   @db.Decimal(12, 2) @default(0)
+  overtimeHours   Decimal   @db.Decimal(6, 2) @default(0)
+  overtimeRate    Decimal   @db.Decimal(3, 2) @default(1)
+  overtimePay     Decimal   @db.Decimal(12, 2) @default(0)
+  grossSalary     Decimal   @db.Decimal(12, 2)
+  deductions      Decimal   @db.Decimal(12, 2) @default(0)
+  netSalary       Decimal   @db.Decimal(12, 2)
+  status          String    @default("UNPAID")
+  paidAt          DateTime?
+  paymentMethod   String?   @db.VarChar(50)
+  notes           String?   @db.VarChar(500)
+  createdByUserId Int?
+  deletedAt       DateTime?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  branch    Branch? @relation(fields: [branchId], references: [id])
+  employee  Employee @relation(fields: [employeeId], references: [id])
+  createdBy User?   @relation("PayrollRecordCreatedBy", fields: [createdByUserId], references: [id])
+
+  @@unique([branchId, employeeId, payrollMonth])
+  @@index([branchId])
+  @@index([employeeId])
+  @@index([payrollMonth])
+  @@index([deletedAt])
 }
 
 // ============================================================

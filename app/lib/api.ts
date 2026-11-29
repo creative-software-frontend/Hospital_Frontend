@@ -3525,6 +3525,102 @@ export const employeeApi = {
     }),
 };
 
+export type PayrollStatus = "UNPAID" | "PAID";
+
+export interface PayrollEmployeeRef {
+  id: number;
+  name: string;
+  employeeCode: string;
+  designation?: { id: number; name: string } | null;
+  department?: { id: number; name: string } | null;
+}
+
+export interface PayrollRecord {
+  id: number;
+  branchId: number;
+  employeeId: number;
+  payrollMonth: string;
+  basicSalary: string;
+  allowances: string;
+  overtimeHours: string;
+  overtimeRate: string;
+  overtimePay: string;
+  grossSalary: string;
+  deductions: string;
+  netSalary: string;
+  status: PayrollStatus;
+  paidAt: string | null;
+  paymentMethod: string | null;
+  notes: string | null;
+  createdByUserId: number | null;
+  deletedAt: string | null;
+  createdAt: string;
+  updatedAt: string;
+  employee: PayrollEmployeeRef;
+  createdBy?: { id: number; name: string } | null;
+}
+
+export interface PayrollSummary {
+  total: number;
+  paid: number;
+  unpaid: number;
+  gross: string;
+  net: string;
+}
+
+export interface PayrollListResult {
+  data: PayrollRecord[];
+  pagination: PaginationMeta;
+  summary: PayrollSummary;
+}
+
+export interface PayrollListQuery {
+  page?: number;
+  limit?: number;
+  month?: string;
+  employeeId?: number;
+  status?: PayrollStatus;
+  search?: string;
+}
+
+export interface GeneratePayrollResult {
+  created: number;
+  restored: number;
+  skipped: number;
+  warnings: string[];
+  records: PayrollRecord[];
+}
+
+export interface UpdatePayrollInput {
+  allowances?: string;
+  overtimeHours?: string;
+  deductions?: string;
+  notes?: string | null;
+  status?: PayrollStatus;
+  paidAt?: string | null;
+  paymentMethod?: string | null;
+}
+
+export const payrollApi = {
+  list: (query: PayrollListQuery = {}) =>
+    rawRequest<PayrollListResult>(
+      `/payroll${qs({ ...query } as Record<string, string | number | boolean | null | undefined>)}`,
+    ),
+  get: (id: number) => request<PayrollRecord>(`/payroll/${id}`),
+  generate: (month: string) =>
+    request<GeneratePayrollResult>("/payroll/generate", {
+      method: "POST",
+      body: JSON.stringify({ month }),
+    }),
+  update: (id: number, input: UpdatePayrollInput) =>
+    request<PayrollRecord>(`/payroll/${id}`, {
+      method: "PATCH",
+      body: JSON.stringify(input),
+    }),
+  remove: (id: number) =>
+    request<{ message: string }>(`/payroll/${id}`, { method: "DELETE" }),
+};
+
 export type UploadKind = "photo" | "signature" | "cv" | "document";
 
 export interface UploadedFile {
