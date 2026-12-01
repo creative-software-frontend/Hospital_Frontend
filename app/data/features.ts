@@ -306,9 +306,7 @@ export const keyFeatures: Feature[] = [
         id: 21,
         englishTitle: "Settings & Configuration",
         icon: FiSettings,
-        subFeatures: [
-            { id: "general-settings", label: "General Settings", icon: FiSettings },
-            { id: "branch-settings", label: "Branch Settings", icon: FiGitBranch },
+subFeatures: [
             { id: "user-role-management", label: "User & Role Management", icon: FiUsers },
             { id: "security", label: "Security", icon: FiLock },
             { id: "audit-center", label: "Audit Center", icon: FiFileText },
@@ -321,6 +319,7 @@ export const keyFeatures: Feature[] = [
                     { id: "hc-departments", label: "Departments", icon: FiFolder },
                     { id: "hc-patients", label: "Patients", icon: FiUser },
                     { id: "hc-services", label: "Services", icon: FiTag },
+                    { id: "hc-branch-settings", label: "Branch Settings", icon: FiGitBranch },
                 ],
             },
             {

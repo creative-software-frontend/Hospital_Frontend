@@ -43,14 +43,6 @@ export const SettingsPageView = ({
     return <UserRoleManagementView />;
   }
 
-  if (pageKey === "general-settings") {
-    return <GeneralSettingsView />;
-  }
-
-  if (pageKey === "branch-settings") {
-    return <BranchSettingsView />;
-  }
-
   if (pageKey === "security") {
     return <SecuritySettingsView />;
   }
@@ -69,6 +61,10 @@ export const SettingsPageView = ({
 
   if (pageKey === "hc-patients") {
     return <PatientConfigurationView />;
+  }
+
+  if (pageKey === "hc-branch-settings") {
+    return <BranchSettingsView />;
   }
 
   if (pageKey === "clinical-opd") {

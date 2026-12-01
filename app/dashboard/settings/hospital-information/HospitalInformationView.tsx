@@ -36,6 +36,7 @@ const HOSPITAL_FIELDS: HospitalField[] = [
   { key: "hospital_logo", label: "Logo (URL or path)", placeholder: "/images/hospitalogo.png" },
   { key: "hospital_registration_no", label: "Registration No." },
   { key: "hospital_phone", label: "Phone" },
+  { key: "hospital_whatsapp", label: "WhatsApp", placeholder: "+8801XXXXXXXXX" },
   { key: "hospital_email", label: "Email", placeholder: "info@hospital.com" },
   { key: "hospital_website", label: "Website", placeholder: "https://www.hospital.com" },
   { key: DIVISION_KEY, label: "Division", addressLevel: "division" },

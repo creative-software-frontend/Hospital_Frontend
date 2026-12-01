@@ -15,40 +15,6 @@ export interface SettingsPageData {
 }
 
 export const settingsData: Record<string, SettingsPageData> = {
-  "general-settings": {
-    title: "General Settings",
-    description:
-      "Core application preferences: system identity and maintenance mode. Locale, formats and currency are managed under Settings → Localization.",
-    blocks: [
-      {
-        type: "fields",
-        values: [
-          { label: "System Name", value: "MediCare HMS" },
-          { label: "Version", value: "v2.4.1" },
-          { label: "Maintenance Mode", value: "Off" },
-        ],
-      },
-    ],
-  },
-
-  "branch-settings": {
-    title: "Branch Settings",
-    description:
-      "Manage hospital branches, their contact information, and operational status across multiple locations.",
-    blocks: [
-      {
-        type: "table",
-        columns: ["Branch Name", "Location", "Phone", "Email", "Manager", "Status"],
-        rows: [
-          { "Branch Name": "Dhaka Central", Location: "Dhanmondi, Dhaka", Phone: "01711-000001", Email: "dhaka@medicare.com", Manager: "Dr. Monir Hossain", Status: "Active" },
-          { "Branch Name": "Uttara North", Location: "Uttara, Dhaka", Phone: "01711-000002", Email: "uttara@medicare.com", Manager: "Dr. Farhana Akter", Status: "Active" },
-          { "Branch Name": "Chattogram General", Location: "Agrabad, Chattogram", Phone: "01711-000003", Email: "ctg@medicare.com", Manager: "Dr. Rafiq Uddin", Status: "Active" },
-          { "Branch Name": "Sylhet Health Point", Location: "Zindabazar, Sylhet", Phone: "01711-000004", Email: "sylhet@medicare.com", Manager: "Dr. Tanvir Ahmed", Status: "Inactive" },
-        ],
-      },
-    ],
-  },
-
   "user-role-management": {
     title: "User & Role Management",
     description:
@@ -114,6 +80,7 @@ export const settingsData: Record<string, SettingsPageData> = {
           "Departments: Cardiology, Neurology, Orthopedics, Pediatrics, Radiology, Pathology, General Medicine, Emergency",
           "Patients: registered with unique patient IDs",
           "Services: billable items tied to OPD, IPD, and specialty",
+          "Branch Settings: manage hospital branches and their details",
         ],
       },
     ],
@@ -188,6 +155,24 @@ export const settingsData: Record<string, SettingsPageData> = {
           { "Service Code": "SRV-101", "Service Name": "ECG", Category: "Cardiac", "Price (BDT)": "500" },
           { "Service Code": "SRV-102", "Service Name": "Private Cabin - Deluxe", Category: "IPD", "Price (BDT)": "3000" },
           { "Service Code": "SRV-103", "Service Name": "Ambulance Base", Category: "Transport", "Price (BDT)": "1500" },
+        ],
+      },
+    ],
+  },
+
+  "hc-branch-settings": {
+    title: "Branch Settings",
+    description:
+      "Manage hospital branches, their contact information, and operational status across multiple locations.",
+    blocks: [
+      {
+        type: "table",
+        columns: ["Branch Name", "Location", "Phone", "Email", "Manager", "Status"],
+        rows: [
+          { "Branch Name": "Dhaka Central", Location: "Dhanmondi, Dhaka", Phone: "01711-000001", Email: "dhaka@medicare.com", Manager: "Dr. Monir Hossain", Status: "Active" },
+          { "Branch Name": "Uttara North", Location: "Uttara, Dhaka", Phone: "01711-000002", Email: "uttara@medicare.com", Manager: "Dr. Farhana Akter", Status: "Active" },
+          { "Branch Name": "Chattogram General", Location: "Agrabad, Chattogram", Phone: "01711-000003", Email: "ctg@medicare.com", Manager: "Dr. Rafiq Uddin", Status: "Active" },
+          { "Branch Name": "Sylhet Health Point", Location: "Zindabazar, Sylhet", Phone: "01711-000004", Email: "sylhet@medicare.com", Manager: "Dr. Tanvir Ahmed", Status: "Inactive" },
         ],
       },
     ],
