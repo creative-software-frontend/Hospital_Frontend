@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { FiPrinter, FiRefreshCcw, FiSearch } from "react-icons/fi";
+import { FiPrinter, FiRefreshCcw, FiSearch, FiSend, FiMail } from "react-icons/fi";
 import {
   errorMessage,
   formatDate,
@@ -37,6 +37,7 @@ export function PrintPrescriptionPage({ onBack }: { onBack?: () => void }) {
   const [page, setPage] = useState(1);
   const [reloadKey, setReloadKey] = useState(0);
   const [printingId, setPrintingId] = useState<number | null>(null);
+  const [sendingId, setSendingId] = useState<{ id: number; method: "whatsapp" | "email" } | null>(null);
   const [toasts, setToasts] = useState<ToastItem[]>([]);
   const toastId = useRef(0);
 
@@ -83,6 +84,40 @@ export function PrintPrescriptionPage({ onBack }: { onBack?: () => void }) {
       notify("error", errorMessage(err));
     } finally {
       setPrintingId(null);
+    }
+  };
+
+  const handleSend = async (row: PrescriptionListRow, method: "whatsapp" | "email") => {
+    setSendingId({ id: row.id, method });
+    try {
+      const detail = await prescriptionApi.get(row.id);
+      const html = buildPrescriptionHtml(modelFromRecord(detail));
+      
+      if (method === "whatsapp") {
+        const phone = detail.patient?.phone || detail.patient?.whatsapp || "";
+        if (!phone) {
+          notify("error", "Patient has no phone/WhatsApp number.");
+          return;
+        }
+        const cleanPhone = phone.replace(/[^0-9]/g, "");
+        const message = encodeURIComponent(`Prescription ${detail.prescriptionNumber} for ${detail.patient?.name}`);
+        window.open(`https://wa.me/${cleanPhone}?text=${message}`, "_blank");
+        notify("success", "WhatsApp opened with prescription details.");
+      } else if (method === "email") {
+        const email = detail.patient?.email || "";
+        if (!email) {
+          notify("error", "Patient has no email address.");
+          return;
+        }
+        const subject = encodeURIComponent(`Prescription ${detail.prescriptionNumber}`);
+        const body = encodeURIComponent(`Please find your prescription ${detail.prescriptionNumber} attached.`);
+        window.open(`mailto:${email}?subject=${subject}&body=${body}`, "_blank");
+        notify("success", "Email client opened with prescription details.");
+      }
+    } catch (err) {
+      notify("error", errorMessage(err));
+    } finally {
+      setSendingId(null);
     }
   };
 
@@ -184,16 +219,38 @@ export function PrintPrescriptionPage({ onBack }: { onBack?: () => void }) {
                           </span>
                         </td>
                         <td className="py-2 px-3">
-                          <button
-                            type="button"
-                            onClick={() => handlePrint(row)}
-                            disabled={printingId === row.id}
-                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-bold text-white cursor-pointer disabled:opacity-50"
-                            style={{ background: "var(--primary)" }}
-                          >
-                            <FiPrinter className="w-3 h-3" />
-                            {printingId === row.id ? "Loading…" : "Print"}
-                          </button>
+                          <div className="flex items-center gap-1.5">
+                            <button
+                              type="button"
+                              onClick={() => handlePrint(row)}
+                              disabled={printingId === row.id}
+                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-bold text-white cursor-pointer disabled:opacity-50"
+                              style={{ background: "var(--primary)" }}
+                            >
+                              <FiPrinter className="w-3 h-3" />
+                              {printingId === row.id ? "Loading…" : "Print"}
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => handleSend(row, "whatsapp")}
+                              disabled={sendingId?.id === row.id && sendingId?.method === "whatsapp"}
+                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-bold text-white cursor-pointer disabled:opacity-50 bg-green-600 hover:bg-green-700"
+                              title="Send via WhatsApp"
+                            >
+                              <FiSend className="w-3 h-3" />
+                              {sendingId?.id === row.id && sendingId?.method === "whatsapp" ? "Sending…" : "WhatsApp"}
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => handleSend(row, "email")}
+                              disabled={sendingId?.id === row.id && sendingId?.method === "email"}
+                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-bold text-white cursor-pointer disabled:opacity-50 bg-blue-600 hover:bg-blue-700"
+                              title="Send via Email"
+                            >
+                              <FiMail className="w-3 h-3" />
+                              {sendingId?.id === row.id && sendingId?.method === "email" ? "Sending…" : "Email"}
+                            </button>
+                          </div>
                         </td>
                       </tr>
                     ))}

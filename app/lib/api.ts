@@ -4183,6 +4183,7 @@ export interface PrescriptionRecord {
     gender: string | null;
     dateOfBirth: string | null;
     phone: string | null;
+    whatsapp: string | null;
     email?: string | null;
   };
   doctor: {

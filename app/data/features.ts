@@ -150,7 +150,7 @@ export const keyFeatures: Feature[] = [
             { label: "Critical Patient Monitoring", icon: FiThermometer },
         ]
     },
-    {
+{
         id: 8,
         englishTitle: "Prescription Management",
         icon: FiFileText,
@@ -160,7 +160,6 @@ export const keyFeatures: Feature[] = [
             { label: "Medicine", icon: FiBriefcase, id: "medicine" },
             { label: "Prescription Options", icon: FiList, id: "prescription-options" },
               { label: "Print Prescription", icon: FiPrinter, id: "print-prescription" },
-                          { label: "Email Prescription", icon: FiMail, id: "email-prescription" },
         ]
     },
     {
