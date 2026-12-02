@@ -21,25 +21,9 @@ const CATEGORIES: {
 }[] = [
   { category: "ILLNESS", title: "Illnesses / Complaints", hint: "Shown in Add Complaint", placeholder: "e.g. Dengue" },
   { category: "DURATION", title: "Durations", hint: "Shown after choosing a complaint", placeholder: "e.g. 4 days" },
-  { category: "BP", title: "Blood Pressure", hint: "On Examination values", placeholder: "e.g. 120/80" },
-  { category: "TEMPERATURE", title: "Temperature", hint: "On Examination values", placeholder: "e.g. 99°F" },
-  { category: "PULSE", title: "Pulse", hint: "On Examination values", placeholder: "e.g. 72" },
-  { category: "RESPIRATION", title: "Respiration", hint: "On Examination values", placeholder: "e.g. 16" },
-  { category: "SPO2", title: "SpO2", hint: "On Examination values", placeholder: "e.g. 98%" },
-  { category: "WEIGHT", title: "Weight", hint: "On Examination values", placeholder: "e.g. 60 kg" },
   { category: "FREQUENCY", title: "Medicine Frequency", hint: "Shown on each prescribed medicine", placeholder: "e.g. 1+1+1" },
   { category: "INSTRUCTION", title: "Medicine Instructions", hint: "Shown on each prescribed medicine", placeholder: "e.g. After food" },
   { category: "ADVICE", title: "Advices", hint: "Shown in the Advices section", placeholder: "e.g. Take rest" },
-  { category: "ACTIVITY_LEVEL", title: "Activity Level", hint: "Shown in the Activity Level section", placeholder: "e.g. Bed rest" },
-  { category: "PAST_HISTORY", title: "Past History", hint: "Shown in the Past History section", placeholder: "e.g. Diabetes" },
-  { category: "DRUG_HISTORY", title: "Drug History", hint: "Shown in the Drug History section", placeholder: "e.g. Penicillin allergy" },
-  { category: "INVESTIGATIONS", title: "Investigations", hint: "Shown in the Investigations section", placeholder: "e.g. CBC" },
-  { category: "DIAGNOSIS", title: "Diagnosis", hint: "Shown in the Diagnosis section", placeholder: "e.g. Type 2 Diabetes" },
-  { category: "TREATMENT_PLAN", title: "Treatment Plan", hint: "Shown in the Treatment Plan section", placeholder: "e.g. Insulin" },
-  { category: "OPERATION_NOTES", title: "Operation Notes", hint: "Shown in the Operation Notes section", placeholder: "e.g. Appendectomy" },
-  { category: "PHYSIOTHERAPY", title: "Physiotherapy", hint: "Shown in the Physiotherapy section", placeholder: "e.g. Chest PT" },
-  { category: "NEXT_PLANS", title: "Next Plans", hint: "Shown in the Next Plans section", placeholder: "e.g. Review after 1 week" },
-  { category: "HOSPITALIZATIONS", title: "Hospitalizations", hint: "Shown in the Hospitalizations section", placeholder: "e.g. Admitted 2024" },
 ];
 
 const emptyDrafts = (): Record<PrescriptionOptionCategory, string> =>
@@ -137,18 +121,18 @@ export function PrescriptionOptionsPage({ onBack }: { onBack?: () => void }) {
         ← Back to Prescription Management
       </button>
 
-      <div className="card p-5 rounded-2xl border border-[var(--border)] shadow-sm">
+      <div className="card max-w-3xl p-5 rounded-2xl border border-[var(--border)] shadow-sm">
         <span className="text-[10px] uppercase font-extrabold tracking-widest text-[var(--muted)]">
           Prescription Management
         </span>
         <h3 className="font-black text-xl text-[var(--primary-dark)] mt-0.5">Prescription Options</h3>
-        <p className="text-xs text-[var(--muted)] mt-1.5 leading-relaxed max-w-3xl">
+        <p className="text-xs text-[var(--muted)] mt-1.5 leading-relaxed">
           Add or remove the choices shown in Digital Prescription pickers. These lists are stored
           per branch — changes appear immediately when a prescription is opened.
         </p>
       </div>
 
-      <div className="card p-5 rounded-2xl border border-[var(--border)] shadow-sm space-y-4">
+      <div className="card max-w-3xl p-5 rounded-2xl border border-[var(--border)] shadow-sm space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h4 className="text-sm font-extrabold text-[var(--text)]">Option Lists</h4>
@@ -208,18 +192,18 @@ export function PrescriptionOptionsPage({ onBack }: { onBack?: () => void }) {
               </div>
               <p className="text-[10px] text-[var(--muted)] mt-0.5">{selected.hint}</p>
 
-              <div className="mt-3 rounded-lg border border-[var(--border)] bg-white divide-y divide-[var(--border)]">
+              <div className="mt-3 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2">
                 {options[selected.category].length === 0 ? (
-                  <p className="px-3 py-4 text-[11px] text-[var(--muted)] italic">
+                  <p className="col-span-full px-3 py-4 text-[11px] text-[var(--muted)] italic">
                     No options yet.
                   </p>
                 ) : (
                   options[selected.category].map((option) => (
                     <div
                       key={option.id}
-                      className="flex items-center justify-between gap-2 px-3 py-2"
+                      className="flex items-center justify-between gap-1 rounded-lg border border-[var(--border)] bg-white px-2.5 py-1.5"
                     >
-                      <span className="text-xs font-semibold text-[var(--text)]">
+                      <span className="min-w-0 truncate text-xs font-semibold text-[var(--text)]">
                         {option.label}
                       </span>
                       <button

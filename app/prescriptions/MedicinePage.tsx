@@ -11,7 +11,7 @@ import {
 import { addError, checkName, checkText } from "@/app/lib/formValidation";
 import { ToastViewport, type ToastItem, type ToastKind } from "@/app/patients/Toast";
 
-const PAGE_SIZE = 10;
+const PAGE_SIZE_OPTIONS = [10, 100, 500] as const;
 
 const EMPTY_FORM = {
   genericName: "",
@@ -30,10 +30,11 @@ export function MedicinePage({ onBack }: { onBack?: () => void }) {
   const [medicines, setMedicines] = useState<MedicineRecord[]>([]);
   const [pagination, setPagination] = useState<PaginationMeta>({
     page: 1,
-    limit: PAGE_SIZE,
+    limit: PAGE_SIZE_OPTIONS[0],
     total: 0,
     totalPages: 0,
   });
+  const [pageSize, setPageSize] = useState<number>(PAGE_SIZE_OPTIONS[0]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [search, setSearch] = useState("");
@@ -65,7 +66,7 @@ export function MedicinePage({ onBack }: { onBack?: () => void }) {
         const result = await medicineApi.list({
           search: appliedSearch || undefined,
           page,
-          limit: PAGE_SIZE,
+          limit: pageSize,
         });
         setMedicines(result.data);
         setPagination(result.pagination);
@@ -76,7 +77,7 @@ export function MedicinePage({ onBack }: { onBack?: () => void }) {
       }
     }, 0);
     return () => clearTimeout(timer);
-  }, [appliedSearch, page, reloadKey]);
+  }, [appliedSearch, page, pageSize, reloadKey]);
 
   const setField = (key: keyof FormState, value: string) => {
     setForm((prev) => ({ ...prev, [key]: value }));
@@ -179,6 +180,21 @@ export function MedicinePage({ onBack }: { onBack?: () => void }) {
           >
             <FiRefreshCcw className="mx-auto w-4 h-4" />
           </button>
+          <select
+            value={pageSize}
+            onChange={(event) => {
+              setPageSize(Number(event.target.value));
+              setPage(1);
+            }}
+            aria-label="Medicines per page"
+            className="h-10 rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3 text-xs font-semibold outline-none focus:border-[var(--primary)] cursor-pointer"
+          >
+            {PAGE_SIZE_OPTIONS.map((size) => (
+              <option key={size} value={size}>
+                {size} per page
+              </option>
+            ))}
+          </select>
           <button
             type="button"
             onClick={openModal}
@@ -204,9 +220,8 @@ export function MedicinePage({ onBack }: { onBack?: () => void }) {
               <table className="w-full text-xs">
                 <thead>
                   <tr className="bg-[var(--bg)] text-[var(--muted)]">
-                    <th className="text-left py-2.5 px-3">Code</th>
-                    <th className="text-left py-2.5 px-3">Generic name</th>
-                    <th className="text-left py-2.5 px-3">Brand</th>
+                    <th className="text-left py-2.5 px-3">ID</th>
+                    <th className="text-left py-2.5 px-3">Medicine Name</th>
                     <th className="text-left py-2.5 px-3">Manufacturer</th>
                     <th className="text-left py-2.5 px-3">Barcode</th>
                     <th className="text-left py-2.5 px-3">Reorder level</th>
@@ -215,11 +230,10 @@ export function MedicinePage({ onBack }: { onBack?: () => void }) {
                   </tr>
                 </thead>
                 <tbody>
-                  {medicines.map((medicine) => (
+                  {medicines.map((medicine, index) => (
                     <tr key={medicine.id} className="border-t border-[var(--border)]">
-                      <td className="py-2 px-3 font-bold text-[var(--primary-dark)]">{medicine.medicineCode}</td>
-                      <td className="py-2 px-3 font-semibold text-[var(--text)]">{medicine.genericName}</td>
-                      <td className="py-2 px-3 text-[var(--muted)]">{medicine.brandName ?? "—"}</td>
+                      <td className="py-2 px-3 font-bold text-[var(--primary-dark)]">{(page - 1) * pageSize + index + 1}</td>
+                      <td className="py-2 px-3 font-semibold text-[var(--text)]">{medicine.brandName ?? "—"}</td>
                       <td className="py-2 px-3 text-[var(--muted)]">{medicine.manufacturer ?? "—"}</td>
                       <td className="py-2 px-3 text-[var(--muted)]">{medicine.barcode ?? "—"}</td>
                       <td className="py-2 px-3 text-[var(--muted)]">{medicine.reorderLevel}</td>

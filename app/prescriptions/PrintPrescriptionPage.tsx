@@ -185,6 +185,7 @@ export function PrintPrescriptionPage({ onBack }: { onBack?: () => void }) {
                 <table className="w-full text-xs">
                   <thead>
                     <tr className="bg-[var(--bg)] text-[var(--muted)]">
+                      <th className="text-left py-2.5 px-3">#</th>
                       <th className="text-left py-2.5 px-3">Rx No</th>
                       <th className="text-left py-2.5 px-3">Patient</th>
                       <th className="text-left py-2.5 px-3">Doctor</th>
@@ -195,8 +196,11 @@ export function PrintPrescriptionPage({ onBack }: { onBack?: () => void }) {
                     </tr>
                   </thead>
                   <tbody>
-                    {rows.map((row) => (
+                    {rows.map((row, index) => (
                       <tr key={row.id} className="border-t border-[var(--border)]">
+                        <td className="py-2 px-3 font-bold text-[var(--primary-dark)]">
+                          {(page - 1) * PAGE_SIZE + index + 1}
+                        </td>
                         <td className="py-2 px-3 font-bold text-[var(--primary-dark)]">
                           {row.prescriptionNumber}
                         </td>

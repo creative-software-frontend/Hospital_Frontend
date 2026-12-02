@@ -45,6 +45,6 @@ export const listMedicinesQuerySchema = z.object({
   search: z.string().optional(),
   lowStockOnly: z.string().transform((v) => v === "true").optional(),
   page: z.string().transform(Number).pipe(z.number().int().min(1)).default("1"),
-  limit: z.string().transform(Number).pipe(z.number().int().min(1).max(100)).default("20"),
+  limit: z.string().transform(Number).pipe(z.number().int().min(1).max(500)).default("20"),
 });
 export type ListMedicinesQuery = z.infer<typeof listMedicinesQuerySchema>;
