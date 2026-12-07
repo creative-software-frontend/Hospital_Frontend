@@ -45,6 +45,7 @@ import { MedicinePage } from "@/app/prescriptions/MedicinePage";
 import { PrescriptionOptionsPage } from "@/app/prescriptions/PrescriptionOptionsPage";
 import { PrintPrescriptionPage } from "@/app/prescriptions/PrintPrescriptionPage";
 import { SupplierManagementPage } from "@/app/pharmacy/SupplierManagementPage";
+import { MedicinePurchasePage } from "@/app/pharmacy/MedicinePurchasePage";
 import { CabinManagementPage } from "@/app/bedward/CabinManagementPage";
 import { WardStatusMonitoringPage } from "@/app/bedward/WardStatusMonitoringPage";
 import { OccupancyReportPage } from "@/app/bedward/OccupancyReportPage";
@@ -638,6 +639,8 @@ ${tbody}
               <PrescriptionOptionsPage onBack={() => setSelectedSubFeatureId(null)} />
             ) : selectedFeature.id === 8 && selectedSubFeatureId === "print-prescription" ? (
               <PrintPrescriptionPage onBack={() => setSelectedSubFeatureId(null)} />
+            ) : selectedFeature.id === 9 && selectedSubFeatureId === "medicine-purchase" ? (
+              <MedicinePurchasePage onBack={() => setSelectedSubFeatureId(null)} />
             ) : selectedFeature.id === 9 && selectedSubFeatureId === "supplier-management" ? (
               <SupplierManagementPage onBack={() => setSelectedSubFeatureId(null)} />
             ) : (

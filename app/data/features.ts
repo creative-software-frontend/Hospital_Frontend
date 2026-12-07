@@ -167,7 +167,7 @@ export const keyFeatures: Feature[] = [
         englishTitle: "Pharmacy Management",
         icon: FiBriefcase,
         subFeatures: [
-            { label: "Medicine Purchase", icon: FiShoppingCart },
+            { label: "Medicine Purchase", icon: FiShoppingCart, id: "medicine-purchase" },
             { label: "Medicine Sales", icon: FiDollarSign },
             { label: "Stock Management", icon: FiPackage },
             { label: "Expiry Tracking", icon: FiClock },

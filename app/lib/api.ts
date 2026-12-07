@@ -179,6 +179,63 @@ export const medicineApi = {
     }),
 };
 
+export interface BatchRecord {
+  id: number;
+  branchId: number;
+  medicineId: number;
+  batchNo: string;
+  purchasePrice: string;
+  sellingPrice: string;
+  quantity: number;
+  expiryDate: string;
+  status: string;
+  createdAt: string;
+  updatedAt: string;
+  isExpired?: boolean;
+  isExpiringSoon?: boolean;
+  expiryAlertDays?: number;
+}
+
+export interface BatchListResult {
+  data: BatchRecord[];
+}
+
+export interface CreateBatchInput {
+  medicineId: number;
+  batchNo: string;
+  purchasePrice: number;
+  sellingPrice: number;
+  quantity: number;
+  expiryDate: string; // ISO string
+}
+
+export interface CreateBatchResult {
+  batch: BatchRecord;
+  movement: {
+    id: number;
+    branchId: number;
+    medicineId: number;
+    batchId: number;
+    movementType: string;
+    quantity: number;
+    unitPrice: string;
+    referenceNo: string;
+    notes: string | null;
+    createdById: number;
+    createdAt: string;
+  };
+}
+
+export const batchApi = {
+  list: (medicineId: number) =>
+    rawRequest<BatchListResult>(`/pharmacy/medicines/${medicineId}/batches`),
+  create: (input: CreateBatchInput) =>
+    request<CreateBatchResult>("/pharmacy/batches", {
+      method: "POST",
+      body: JSON.stringify(input),
+    }),
+};
+
 export interface PatientListResult {
   data: PatientListRecord[];
   pagination: PaginationMeta;
